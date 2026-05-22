@@ -1,0 +1,12 @@
+rules:
+  - id: dangerous-eval
+    pattern: eval(...)
+    message: >
+      Uso de eval() é perigoso — permite execução de código arbitrário.
+      Use ast.literal_eval() para avaliar expressões seguras.
+    languages: [python]
+    severity: ERROR
+    metadata:
+      category: security
+      cwe: "CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code"
+      confidence: HIGH
