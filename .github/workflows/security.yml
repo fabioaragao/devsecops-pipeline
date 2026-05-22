@@ -30,22 +30,7 @@ jobs:
             --config .semgrep/rules.yml \
             --severity ERROR \
             --error \
-            --json-output=semgrep-results.json \
-            app/ || true
-          if [ -f semgrep-results.json ]; then
-            python3 -c "
-          import json, sys
-          data = json.load(open('semgrep-results.json'))
-          results = data.get('results', [])
-          if results:
-              print(f'Semgrep found {len(results)} finding(s):')
-              for r in results:
-                  print(f'  [{r[\"extra\"][\"severity\"]}] {r[\"check_id\"]} at {r[\"path\"]}:{r[\"start\"][\"line\"]}')
-              sys.exit(1)
-          else:
-              print('Semgrep: no findings')
-          "
-            fi
+            app/
 
   trivy:
     name: Vulnerability Scan (Trivy)
