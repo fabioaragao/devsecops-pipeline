@@ -1,0 +1,12 @@
+.git/
+.github/
+__pycache__/
+*.pyc
+.env
+.env.*
+.venv/
+.semgrep/
+docs/
+scripts/
+openspec/
+README.md
