@@ -73,7 +73,7 @@ run_check() {
   local name="$1"
   local cmd="$2"
   log "Rodando $name..."
-  if eval "$cmd" > /tmp/${name}-output.txt 2>&1; then
+  if eval "$cmd" > "/tmp/${name}-output.txt" 2>&1; then
     RESULTS+=("  ✅ $name: PASSOU")
     ((PASS++)) || true
   else
